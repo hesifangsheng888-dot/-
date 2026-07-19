@@ -96,13 +96,13 @@ export function SidePanelApp() {
   const readyFields = matches.filter((item) => selected.has(item.elementId) && item.value);
 
   return <main>
-    <header><div className="brand"><img className="maodie-logo" src="/icons/maodie-128.png" alt="耄耋猫" /><div><h1>耄耄简历助手</h1><p>自动识别 · 一键填充</p></div></div><button className="link" onClick={() => chrome.runtime.openOptionsPage()}>管理档案</button></header>
+    <header><div className="brand"><img className="maodie-logo" src="/icons/maodie-success.png" alt="填写成功的耄耄" /><div><h1>耄耄简历助手</h1><p>自动识别 · 一键填充</p></div></div><button className="link" onClick={() => chrome.runtime.openOptionsPage()}>管理档案</button></header>
     {library && <label className="profile-picker"><span>本次使用的简历档案</span><select value={profileId} disabled={busy} onChange={(event) => void chooseProfile(event.target.value)}>{library.profiles.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}</select><small>切换后需要重新扫描，防止沿用上一版本的数据。</small></label>}
     <button className="scan" disabled={busy} onClick={() => void scan()}>{busy ? "处理中…" : "扫描当前页面"}</button>
     <div className="status" role="status">{status}</div>
     {matches.length === 0 && <section className="idle-state"><img src="/icons/maodie-empty.png" alt="等待添加简历内容的耄耋" /><div><strong>让耄耄看看这份表单</strong><span>扫描后会自动匹配档案字段</span></div></section>}
     {matches.length > 0 && <>
-      <section className="quick-fill"><img className="quick-maodie" src="/icons/maodie-success.png" alt="识别成功的耄耋" /><div><strong>{recognized.length} 个字段已识别</strong><span>{needsManual.length > 0 ? `${needsManual.length} 个字段需要人工补充` : "没有待处理字段"}</span></div><button className="fill" disabled={busy || readyFields.length === 0} onClick={() => void fill()}>一键填充 {readyFields.length} 项</button></section>
+      <section className="quick-fill"><img className="quick-maodie" src="/icons/maodie-512.png" alt="认真核对字段的领带耄耄" /><div><strong>{recognized.length} 个字段已识别</strong><span>{needsManual.length > 0 ? `${needsManual.length} 个字段需要人工补充` : "没有待处理字段"}</span></div><button className="fill" disabled={busy || readyFields.length === 0} onClick={() => void fill()}>一键填充 {readyFields.length} 项</button></section>
       {recognized.length > 0 && <details className="recognized-list"><summary>查看或排除已识别字段（{recognized.length}）</summary><section className="list">
         {recognized.map((item) => <article className={`match ${selected.has(item.elementId) ? "selected" : ""}`} key={item.elementId}><div className="match-head"><label className="check"><input type="checkbox" checked={selected.has(item.elementId)} onChange={() => toggle(item.elementId)} /><span>{item.label}</span></label><span className="score high">{Math.round(item.confidence * 100)}%</span></div><div className="value">{item.value}</div><small>依据：{item.source}</small></article>)}
       </section></details>}

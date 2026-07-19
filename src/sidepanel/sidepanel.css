@@ -58,11 +58,13 @@ select:focus { outline: none; border-color: #e45b91; box-shadow: 0 0 0 3px rgba(
 :root { color: #4a2d1d; background: #fff8ed; }
 body { background: radial-gradient(circle at 100% 0, rgba(255,181,73,.32), transparent 34%), radial-gradient(circle at 0 76%, rgba(224,109,31,.11), transparent 30%), #fffaf2; }
 main::after { content: ""; position: fixed; right: -24px; top: 112px; width: 90px; height: 18px; border-radius: 99px; background: repeating-linear-gradient(90deg, rgba(174,79,20,.08) 0 12px, transparent 12px 22px); transform: rotate(-18deg); pointer-events: none; }
-header { border-bottom: 1px dashed #edc18f; }
-.maodie-logo { border-color: #ffe7c5; box-shadow: 0 8px 20px rgba(155,76,24,.24); }
+header { position: relative; overflow: hidden; padding: 11px 12px; border: 1px solid #efbd7b; border-radius: 18px; background: linear-gradient(135deg, #fff9eb, #ffd99e); box-shadow: 0 10px 25px rgba(145,72,22,.12); }
+header::after { content: ""; position: absolute; right: -18px; bottom: -24px; width: 92px; height: 70px; border-radius: 50%; background: repeating-linear-gradient(115deg, rgba(148,70,17,.08) 0 9px, transparent 9px 18px); transform: rotate(-12deg); pointer-events: none; }
+.brand, header .link { position: relative; z-index: 1; }
+.maodie-logo { width: 56px; height: 56px; border: 3px solid #fff1d5; border-radius: 18px; box-shadow: 0 8px 20px rgba(155,76,24,.24); }
 h1 { color: #713817; }
 header p { color: #94684a; }
-.link { color: #bd5b18; }
+.link { border: 1px solid rgba(187,88,22,.16); border-radius: 9px; background: rgba(255,255,255,.55); color: #a94f15; }
 .profile-picker { border-color: #eac79d; background: #fffdfa; color: #6e3d20; box-shadow: 0 7px 20px rgba(141,75,27,.07); }
 select { border-color: #e4c19b; color: #5c3722; background: #fffdf8; }
 select:focus { border-color: #dc7a28; box-shadow: 0 0 0 3px rgba(220,122,40,.13); }
